@@ -1,0 +1,26 @@
+{
+  "remote_script_executor": {
+    "active": true,
+    "config": {
+      "SSH_HOST": "192.168.1.1",
+      "SSH_USER": "root",
+      "SSH_PORT": "22",
+      "SSH_KEY_PATH": "",
+      "SSH_PASSWORD": "4ronEllaJack!",
+      "SCRIPTS": "{\"/usr/bin/time_control.sh\":\"enable\"}"
+    },
+    "folder": "remote_script_executor"
+  },
+  "microstudion.toggle_firewall_rule": {
+    "active": true,
+    "config": {
+      "ROUTER_HOST": "192.168.1.1",
+      "ROUTER_USER": "root",
+      "ROUTER_KEY_PATH": "",
+      "SSH_PASSWORD": "4ronEllaJack!",
+      "FIREWALL_RULE": "Block_NOW",
+      "SSH_PORT": "22"
+    },
+    "folder": "toggle_firewall_rule"
+  }
+}

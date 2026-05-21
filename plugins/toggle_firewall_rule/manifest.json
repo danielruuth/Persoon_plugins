@@ -1,0 +1,79 @@
+{
+  "id": "microstudion.toggle_firewall_rule",
+  "name": "Toggle Firewall Rule",
+  "version": "1.1.0",
+  "description": "Enable or disable a firewall rule in your OpenWRT router",
+  "author": "Persoon",
+  "timeout": 15,
+  "required_config": [
+    {
+      "key": "ROUTER_HOST",
+      "type": "string",
+      "required": true,
+      "secret": false,
+      "default": "192.168.1.1",
+      "description": "OpenWRT router IP address"
+    },
+    {
+      "key": "ROUTER_USER",
+      "type": "string",
+      "required": true,
+      "secret": false,
+      "default": "root",
+      "description": "SSH username for the router"
+    },
+    {
+      "key": "ROUTER_KEY_PATH",
+      "type": "string",
+      "required": false,
+      "secret": true,
+      "default": "",
+      "description": "Path to SSH private key (leave empty for default key)"
+    },
+    {
+      "key": "SSH_PASSWORD",
+      "type": "string",
+      "required": false,
+      "secret": true,
+      "default": "",
+      "description": "SSH password for the router. Recommended: set SSH_PASSWORD environment variable on the server instead of storing the password here."
+    },
+    {
+      "key": "FIREWALL_RULE",
+      "type": "string",
+      "required": false,
+      "secret": false,
+      "default": "kids_block",
+      "description": "OpenWRT firewall rule name to toggle"
+    },
+    {
+      "key": "SSH_PORT",
+      "type": "string",
+      "required": false,
+      "secret": false,
+      "default": "22",
+      "description": "SSH port for the router"
+    }
+  ],
+  "ollama_tool": {
+    "type": "function",
+    "function": {
+      "name": "toggle_firewall_rule",
+      "description": "Enable or disable a firewall rule in your OpenWRT router.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "True to enable the firewall rule, False to disable the rule"
+          },
+          "firewall_rule": {
+            "type": "string",
+            "description": "The name of the firewall rule to toggle"
+          }
+        },
+        "required": ["enabled","firewall_rule"]
+      }
+    }
+  }
+}

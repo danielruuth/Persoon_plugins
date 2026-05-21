@@ -1,0 +1,75 @@
+{
+  "id": "remote_script_executor",
+  "name": "Remote Script Executor",
+  "version": "1.0.0",
+  "description": "Execute predefined scripts on a remote server via SSH",
+  "author": "Persoon",
+  "timeout": 30,
+  "required_config": [
+    {
+      "key": "SSH_HOST",
+      "type": "string",
+      "required": true,
+      "secret": false,
+      "default": "",
+      "description": "Remote server hostname or IP"
+    },
+    {
+      "key": "SSH_USER",
+      "type": "string",
+      "required": true,
+      "secret": false,
+      "default": "root",
+      "description": "SSH username for the remote server"
+    },
+    {
+      "key": "SSH_PORT",
+      "type": "string",
+      "required": false,
+      "secret": false,
+      "default": "22",
+      "description": "SSH port"
+    },
+    {
+      "key": "SSH_KEY_PATH",
+      "type": "string",
+      "required": false,
+      "secret": true,
+      "default": "",
+      "description": "Path to SSH private key (leave empty for default key)"
+    },
+    {
+      "key": "SSH_PASSWORD",
+      "type": "string",
+      "required": false,
+      "secret": true,
+      "default": "",
+      "description": "SSH password. Recommended: set SSH_PASSWORD environment variable on the server instead."
+    },
+    {
+      "key": "SCRIPTS",
+      "type": "string",
+      "required": true,
+      "secret": false,
+      "default": "{}",
+      "description": "JSON object mapping script names to commands, e.g. {\"Check disk\": \"df -h\", \"Restart web\": \"systemctl restart nginx\"}"
+    }
+  ],
+  "ollama_tool": {
+    "type": "function",
+    "function": {
+      "name": "execute_remote_script",
+      "description": "Execute a predefined script on a remote server via SSH. Available script names are defined in the plugin configuration. If the script_name does not exist, the error will list the available options.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "script_name": {
+            "type": "string",
+            "description": "Name of the predefined script to execute on the remote server"
+          }
+        },
+        "required": ["script_name"]
+      }
+    }
+  }
+}
